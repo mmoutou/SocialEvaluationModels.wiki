@@ -49,7 +49,7 @@ Have a look at [syntheticData00.m](https://github.com/mmoutou/SocialEvaluationMo
 % either by constrained randomisation or as seen by a set of real participants.
 </pre>
 
-# Fitting parameters.
+# Fitting parameters
 
 The heart of this is the likelihood function,
 <pre>function [fitM, Par8, MDP8] = sel8bl03( pTr8, inp8, resp8, modStruc8, repoFn, details)
@@ -64,9 +64,32 @@ The heart of this is the likelihood function,
 It would be nice to do hierarchical bayesian fitting, and to do \newline
 <pre> % MDP inversion using Variational Bayes
 % FORMAT [DCM] = spm_dcm_mdp(DCM)</pre>
-However the present model and data is considerably more complex than the one in the Smith et al tutorial, and <pre>spm_dcm_mdp</pre> doesn't seem to cope well - it takes for ever (like, 700 sec per EM iteration on a UCL workstation) and seems to get stuck in local minima. Therefore, a much simpler grid-search algorithm is provided. This takes a long time too, and you are still advised either to let it crunch away on a fast PC overnight, or better to write a cluster script for it.
+However the present model and data is considerably more complex than the one in the Smith et al tutorial, and <pre>spm_dcm_mdp</pre> doesn't seem to cope well - it takes for ever (like, 700 sec per EM iteration on a UCL workstation) and seems to get stuck in local minima. 
+
+Therefore, a much simpler grid-search algorithm is provided. This takes a long time too, and you are still advised either to let it crunch away on a fast PC overnight, or better to write a cluster script for it. It appears to work well, but on past experience with similar models, you are advised to first fit a model with the minimum necessary number of parameters based on your scientific question, and then improve on it by using the parameter values that you estimated as _initial conditions_ (not fixed values!) for more elaborate models. 
 
 The parameter estimation script offered here is 
+<pre>
+function optPetc = SEL2_Grid04a_xiii(selAIFile, batch2fit, initTrParFile, grN, grSc, batchSize, fitDir, codeTest )
+%  optPetc = SEL2_Grid04a_xiii(datFile, batch2fit, initTrParFile, grN, grSc, batchSize, fitDir, codeTest ))   :
+%                              MAP fitting, with weakly informative priors 
+%  Fitting of YSELT data, Carlisi et al, over a grid, supplemented with key descriptives.
+</pre>
 
+Further info on some of the arguments and outputs of this function:
+<pre>
+%                  initTrParFile has initial vals of params in fitting (transf. space, as per
+%                  [numID,'posiSelf','posiOther','dEvSelf','dEvOther','aEvSelf','aEvOther','alphaPrec','genLR','repLR','wp0','wAttr','mem'... ]  
+%                         BIC derived fairly rigorously from iBIC approx:
+%                 BIC_kc := -2 ln Lopt + (k-c) ln(n/2*pi) + (c/N) ln (nN)
+%                         = -2 ln Lopt + (k-c)*(ln n - ln(2*pi)) + (c/N) ln (nN)
+%                        AIC_kc derived rather more roughly:
+%                 AIC_kc := -2 ln Lopt + 2*((k-c)  + c/N)
+%                         k being the number of params fitted for each pt, and c the number of
+%                         params derived (supposedly optimally ...) for the whole sample. 
+%                        Fitting being done with learning from one block to the other,
+%                        adding admixture of the posterior to the prior.
+%                        Estimate over a grid. xiii is the version of the likelihood fn used.
+</pre>
 
 
