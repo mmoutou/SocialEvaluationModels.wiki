@@ -3,7 +3,9 @@ Michael Moutoussis, Christina Carlisi and teams.
 Developed from Kate Button's work, and much inspired by work by Giles Story, Janina Hoffman, Alexandra Pike and others.
 
 ## Intro to the model
-The key models are fomulated in terms of the Active Inference software (here, AcIn), developed by Ryan Smith, Thomas Parr, Chris Whyte, Karl Friston and others.  This modeling framework is wonderfully rich, providing powerful links between cognition and brain function, but it is computing heavy and has its own 'language', historically distinct from Reinforcement Learning. The present project makes AcIn more accessible, building on the wonderful tutorial of Ryan and team [A step-by-step tutorial on active inference and its application to empirical data](https://www.sciencedirect.com/science/article/pii/S0022249621000973).
+The key models are fomulated in terms of the Active Inference software (here, AcIn), developed by Ryan Smith, Thomas Parr, Chris Whyte, Karl Friston and others.  This modeling framework is wonderfully rich, providing powerful links between cognition and brain function, but it is computing heavy and has its own 'language', historically distinct from Reinforcement Learning. The present project makes AcIn more accessible, building on the wonderful tutorial of Ryan and team: [A step-by-step tutorial on active inference and its application to empirical data](https://www.sciencedirect.com/science/article/pii/S0022249621000973).
+
+These models are good for exploring _Classify-refine_ learning and compare it with simple alternatives. Classify-refine means that people make a quick inference first about whether others are positively or negatively disposed towards them, on the basis of initial data, and then do justice to the situation depending on more detailed evaluation. See '[The role of serotonin and of perceived social differences in infering the motivation of others](https://www.biorxiv.org/content/10.1101/2023.05.20.541280v1)' for mathematical details. As an intuition, over 90% of homicides are committed by men, so the prior belief that the guilty party is one murder that a male suspect is guilty is high, when we otherwise know little. It is not sexist to assume this prior, and to test it out; in fact the opposite, it is just correct. However, given the importance of the conclusion, it _would_ be very wrong not to carefully update this prior on the basis of lots of specific evidence. 
 
 ## Does it make sense? parameters and simple descriptives 
 
@@ -114,7 +116,15 @@ Further info on some of the arguments and outputs of this function:
 %                        Estimate over a grid. xiii is the version of the likelihood fn used.
 </pre>
 
+# Wish list!
+
 It would be nice to use the likelihood function to do hierarchical bayesian fitting, e.g. to follow the Smith et al tutorial and do
 <pre> % MDP inversion using Variational Bayes
 % FORMAT [DCM] = spm_dcm_mdp(DCM)</pre>
 However the present model and data is considerably more complex than the one in the Smith et al tutorial, and <pre>spm_dcm_mdp</pre> doesn't seem to cope well - it takes for ever (like, 700 sec per EM iteration on a UCL workstation) and seems to get stuck in local minima. 
+
+Have lots of fun, and please be careful and discrete - this is very much work in progress, make sure we have pre-printed it and made it open to use before you use it in other labs / for work outside the Carlisi - Moutoussis team.
+
+Very best,
+_Michael et al._
+
