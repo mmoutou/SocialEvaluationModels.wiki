@@ -32,3 +32,41 @@ So, if all goes well, you should be able to see that for 'pos' entries, the 'lt'
 
 * Fit measures: sum log-likelihood, log-posterior, Akaike and Bayesian Information Criteria ... The log-posterior is the posterior density at the maximum, given a maximum-a-posteriori (MAP) fit with regularizing, very weak, priors.
 
+# Is parameter fitting reliable?
+A key measure for this is the relationship between re-fitted and generative parameters. You will find the parameters that actually gave rise to the synthetic data in the example above in [ldat_gen_100_synRepDictCIs.csv](https://github.com/mmoutou/SocialEvaluationModels/blob/main/dataFits/fittingTests/synRepDictCIs/ldat_gen_100_synRepDictCIs.csv). As you will notice, parameters recover nicely, but in a sense this is a bit too easy here. One key reason is that only a minimum of parameters needed to qualitatively capture common-sense data features were allowed to vary freely. Some others, namely aEvSelf, aEvOther, genLR and mem were treated as both fixed across the group and known. It may be that to describe real people, some of these need to be freed, while variation in others (e.g. wAttr) is redundant.
+
+# Key script to create your own synthetic data
+Have a look at [syntheticData00.m](https://github.com/mmoutou/SocialEvaluationModels/blob/main/syntheticData00.m) :
+<pre>
+% script syntheticData00.m
+% To make synthetic data for testing model-fitting and parameter recovery.`
+% Change base directory (folder) baseDir , storage dir. name synDatName and` 
+%        total N of sythentic 'participants', synTotN
+% Will create if necessary, and make a subdir to write within, dataFits/fittingTests
+%
+% Works well enough as per tests to 1 June 23, but labelled 00 as it uses the same
+% stimuli for all generated data - would be better to use stimuli generated 
+% either by constrained randomisation or as seen by a set of real participants.
+</pre>
+
+# Fitting parameters.
+
+The heart of this is the likelihood function,
+<pre>function [fitM, Par8, MDP8] = sel8bl03( pTr8, inp8, resp8, modStruc8, repoFn, details)
+% sel8bl puts together all 8 blocks of an experiment. pTr8 are the participant param (transf. -> -INF to INF),
+%        inp8 the inputs (stimuli) that the participant saw over all 8 blocks, resp8 the responses 
+%        they gave. If resp8 (or both resp8 and inp8) are not given, then the function runs in
+%        generative mode and simulates an experiment. parPri are the priors on the parameters,
+%        which are optional.
+%            The function outputs are as per learnReportXX, but now for 8 blocks, plus fitM
+%        are the fit measures sum-log-likelihood and a posteriori density </pre>
+
+It would be nice to do hierarchical bayesian fitting, and to do \newline
+<pre> % MDP inversion using Variational Bayes
+% FORMAT [DCM] = spm_dcm_mdp(DCM)</pre>
+However the present model and data is considerably more complex than the one in the Smith et al tutorial, and <pre>spm_dcm_mdp</pre> doesn't seem to cope well - it takes for ever (like, 700 sec per EM iteration on a UCL workstation) and seems to get stuck in local minima. Therefore, a much simpler grid-search algorithm is provided. This takes a long time too, and you are still advised either to let it crunch away on a fast PC overnight, or better to write a cluster script for it.
+
+The parameter estimation script offered here is 
+
+
+
