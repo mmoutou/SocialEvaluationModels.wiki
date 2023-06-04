@@ -1,6 +1,6 @@
 # SocialEvaluationModels wiki - HowTo notes for modeling _Youth Social Evaluation Learning_ 
 By Michael Moutoussis, Christina Carlisi and teams.
-Developed from Kate Button's work, and much inspired by work by Giles Story, Janina Hoffman, Alexandra Pike and others.
+Developed from Kate Button's and [Joe Barnby](https://github.com/josephmbarnby/Bayesian-Mental-State-Inference-Model)' work and tutorial, and much inspired by work by Giles Story, Janina Hoffman, Alexandra Pike and others.
 
 ## Intro to the model
 The key models are fomulated in terms of the Active Inference software (here, AcIn), developed by Ryan Smith, Thomas Parr, Chris Whyte, Karl Friston and others.  This modeling framework is wonderfully rich, providing powerful links between cognition and brain function, but it is computing heavy and has its own 'language', historically distinct from Reinforcement Learning. The present project makes AcIn more accessible, building on the wonderful tutorial of Ryan and team: [A step-by-step tutorial on active inference and its application to empirical data](https://www.sciencedirect.com/science/article/pii/S0022249621000973).
