@@ -1,5 +1,5 @@
 # SocialEvaluationModels wiki - HowTo notes for modeling _Youth Social Evaluation Learning_ 
-Michael Moutoussis, Christina Carlisi and teams.
+By Michael Moutoussis, Christina Carlisi and teams.
 Developed from Kate Button's work, and much inspired by work by Giles Story, Janina Hoffman, Alexandra Pike and others.
 
 ## Intro to the model
