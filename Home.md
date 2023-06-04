@@ -61,20 +61,42 @@ The heart of this is the likelihood function,
 %            The function outputs are as per learnReportXX, but now for 8 blocks, plus fitM
 %        are the fit measures sum-log-likelihood and a posteriori density </pre>
 
-It would be nice to do hierarchical bayesian fitting, and to do \newline
-<pre> % MDP inversion using Variational Bayes
-% FORMAT [DCM] = spm_dcm_mdp(DCM)</pre>
-However the present model and data is considerably more complex than the one in the Smith et al tutorial, and <pre>spm_dcm_mdp</pre> doesn't seem to cope well - it takes for ever (like, 700 sec per EM iteration on a UCL workstation) and seems to get stuck in local minima. 
+This is used in a grid-search algorithm which provided. This takes a long time to fit, and you are still advised either to let it crunch away on a fast PC overnight, or better to write a cluster script for it. However, as per June '23, it works much better than gradient descent / Newton / nonlinear optimisation methods :( . On past experience with similar methods, users are advised to first fit a model with the minimum necessary number of parameters based on your scientific question, and then improve on it by using the parameter values that you estimated as _initial conditions_ (not fixed values!) for more elaborate models. The parameter estimation script offered here is:
 
-Therefore, a much simpler grid-search algorithm is provided. This takes a long time too, and you are still advised either to let it crunch away on a fast PC overnight, or better to write a cluster script for it. It appears to work well, but on past experience with similar models, you are advised to first fit a model with the minimum necessary number of parameters based on your scientific question, and then improve on it by using the parameter values that you estimated as _initial conditions_ (not fixed values!) for more elaborate models. 
-
-The parameter estimation script offered here is 
 <pre>
 function optPetc = SEL2_Grid04a_xiii(selAIFile, batch2fit, initTrParFile, grN, grSc, batchSize, fitDir, codeTest )
 %  optPetc = SEL2_Grid04a_xiii(datFile, batch2fit, initTrParFile, grN, grSc, batchSize, fitDir, codeTest ))   :
 %                              MAP fitting, with weakly informative priors 
 %  Fitting of YSELT data, Carlisi et al, over a grid, supplemented with key descriptives.
 </pre>
+
+## Arguments:
+
+selAIFile: data file name, with the data in the same format as the the synthetic data in [dat100_synRepDictCIs.mat](https://github.com/mmoutou/SocialEvaluationModels/blob/main/dataFits/fittingTests/synRepDictCIs/dat100_synRepDictCIs.mat) .
+
+batch2fit: We may not want to fit all the data in the data file one after the other. In fact, the user is advised to divide the data into batches, and fit these in parallel (e.g. run several instances of this function in parallel, each _single thread_ ). So if we have batches of 10 participants, batch2fit=2 means 'fit participants 21 to 30'.
+
+initParFile : file name with initial conditions for parameters. Optional.
+
+grN : number of grid points along each parameter, per sweep. See below.
+
+grSc : Scaling parameter for the grid. As the parameters are in transformed space, with 0 being an importan reference point, and absolute values above 6 or so are psychologically meaningless (Oh my God, the chance that I win her heart is 1E-9 ! And I hoped it was 1E-8 ...), we can adopt a grid step of $abs(\theta)+1/grSc$ and have the grid range from $-grN$ to $+grN$. 
+
+batchSize: In the example given for batch2fit, batchSize would be 10.
+
+fitDir: Working directory, where to find copy of the data file and write the results.
+
+codeTest : flag to use quick-ish version of function for debugging.
+
+## Outputs:
+optPetc means 'optimized parameters etc', meaning also the simple descriptives mentioned above.
+
+Look for the following lines for how the 'tent filter' is used (and make your own ;)) :
+<pre>
+     % Derive some descriptives. For each of 
+     % self-veRepeated, self+Repeated, self-_unrep, self_neut_unrep self+_unrep , other similar ,
+     % derived linearly weighed early and late averages. 
+</pre> 
 
 Further info on some of the arguments and outputs of this function:
 <pre>
@@ -92,4 +114,7 @@ Further info on some of the arguments and outputs of this function:
 %                        Estimate over a grid. xiii is the version of the likelihood fn used.
 </pre>
 
-
+It would be nice to use the likelihood function to do hierarchical bayesian fitting, e.g. to follow the Smith et al tutorial and do
+<pre> % MDP inversion using Variational Bayes
+% FORMAT [DCM] = spm_dcm_mdp(DCM)</pre>
+However the present model and data is considerably more complex than the one in the Smith et al tutorial, and <pre>spm_dcm_mdp</pre> doesn't seem to cope well - it takes for ever (like, 700 sec per EM iteration on a UCL workstation) and seems to get stuck in local minima. 
