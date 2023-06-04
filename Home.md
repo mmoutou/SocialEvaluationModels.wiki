@@ -125,6 +125,8 @@ However the present model and data is considerably more complex than the one in 
 
 Have lots of fun, and please be careful and discrete - this is very much work in progress, make sure we have pre-printed it and made it open to use before you use it in other labs / for work outside the Carlisi - Moutoussis team.
 
-<par> Very best, </par>
+
+Very best,
+
 _Michael et al._
 
