@@ -116,14 +116,16 @@ Further info on some of the arguments and outputs of this function:
 %                        Estimate over a grid. xiii is the version of the likelihood fn used.
 </pre>
 
-# Wish list!
+# Hard hat areas ...
 
 It would be nice to use the likelihood function to do hierarchical bayesian fitting, e.g. to follow the Smith et al tutorial and do
 <pre> % MDP inversion using Variational Bayes
 % FORMAT [DCM] = spm_dcm_mdp(DCM)</pre>
 However the present model and data is considerably more complex than the one in the Smith et al tutorial, and <pre>spm_dcm_mdp</pre> doesn't seem to cope well - it takes for ever (like, 700 sec per EM iteration on a UCL workstation) and seems to get stuck in local minima. 
 
-Have lots of fun, and please be careful and discrete - this is very much work in progress, make sure we have pre-printed it and made it open to use before you use it in other labs / for work outside the Carlisi - Moutoussis team.
+# 'Copyleft' and good wishes
+
+Have lots of fun, and please be careful and discrete - this is very much work in progress, so please ** make sure we have pre-printed it and made it open to use before you use it in other labs / for work outside the Carlisi - Moutoussis teams **.
 
 
 Very best,
